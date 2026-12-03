@@ -7,6 +7,7 @@ public class Tests
 	[InlineData("Q5AC-1234-1234", "CW9164I", ProductType.Wireless, false)]
 	[InlineData("Q5AP-1234-1234", "CW9166I", ProductType.Wireless, false)]
 	[InlineData("Q3PJ-1234-1234", "CW9166I", ProductType.Wireless, false)]
+	[InlineData("Q3NS-1234-1234", "MV33M", ProductType.Camera, false)]
 	public void GetFromSerialNumber(string serialNumber, string productName, ProductType productType, bool isVirtual)
 	{
 		var result = MerakiClient.GetInfoFromSerialNumber(serialNumber);
