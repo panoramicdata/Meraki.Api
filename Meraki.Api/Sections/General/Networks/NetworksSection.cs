@@ -126,6 +126,11 @@ public partial class NetworksSection
 
 	public NetworksTrafficShapingSection TrafficShaping { get; internal set; } = new();
 	/// <summary>
+	/// Network-wide Umbrella account settings and policies
+	/// </summary>
+
+	public INetworksUmbrella Umbrella { get; internal set; } = null!;
+	/// <summary>
 	/// Return the settings for a network
 	/// </summary>
 

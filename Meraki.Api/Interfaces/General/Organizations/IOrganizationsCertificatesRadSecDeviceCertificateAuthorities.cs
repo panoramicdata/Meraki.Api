@@ -13,6 +13,7 @@ public interface IOrganizationsCertificatesRadSecDeviceCertificateAuthorities
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationCertificatesRadSecDeviceCertificateAuthorities")]
 	[Get("/organizations/{organizationId}/certificates/radSec/deviceCertificateAuthorities")]
+	[Obsolete("This route is no longer in the Meraki API. Use Organizations.Wireless.Devices.Radsec.Certificates (/organizations/{organizationId}/wireless/devices/radsec/certificates/authorities).")]
 	Task<OrganizationCertificatesRadSecDeviceCertificateAuthorities> GetOrganizationCertificatesRadSecDeviceCertificateAuthoritiesAsync(
 		string organizationId,
 		CancellationToken cancellationToken = default);
@@ -26,6 +27,7 @@ public interface IOrganizationsCertificatesRadSecDeviceCertificateAuthorities
 	/// <returns></returns>
 	[ApiOperationId("createOrganizationCertificatesRadSecDeviceCertificateAuthority")]
 	[Post("/organizations/{organizationId}/certificates/radSec/deviceCertificateAuthorities")]
+	[Obsolete("This route is no longer in the Meraki API. Use Organizations.Wireless.Devices.Radsec.Certificates (/organizations/{organizationId}/wireless/devices/radsec/certificates/authorities).")]
 	Task<OrganizationCertificatesRadSecDeviceCertificateAuthorities> CreateOrganizationCertificatesRadSecDeviceCertificateAuthorityAsync(
 		string organizationId,
 		CancellationToken cancellationToken = default);
@@ -40,6 +42,7 @@ public interface IOrganizationsCertificatesRadSecDeviceCertificateAuthorities
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationCertificatesRadSecDeviceCertificateAuthority")]
 	[Get("/organizations/{organizationId}/certificates/radSec/deviceCertificateAuthorities/{id}")]
+	[Obsolete("This route is no longer in the Meraki API. Use Organizations.Wireless.Devices.Radsec.Certificates (/organizations/{organizationId}/wireless/devices/radsec/certificates/authorities).")]
 	Task<OrganizationCertificatesRadSecDeviceCertificateAuthorities> GetOrganizationCertificatesRadSecDeviceCertificateAuthorityAsync(
 		string organizationId,
 		string id,
@@ -56,6 +59,7 @@ public interface IOrganizationsCertificatesRadSecDeviceCertificateAuthorities
 	/// <returns></returns>
 	[ApiOperationId("updateOrganizationCertificatesRadSecDeviceCertificateAuthority")]
 	[Put("/organizations/{organizationId}/certificates/radSec/deviceCertificateAuthorities/{id}")]
+	[Obsolete("This route is no longer in the Meraki API. Use Organizations.Wireless.Devices.Radsec.Certificates (/organizations/{organizationId}/wireless/devices/radsec/certificates/authorities).")]
 	Task<OrganizationCertificatesRadSecDeviceCertificateAuthorities> UpdateOrganizationCertificatesRadSecDeviceCertificateAuthorityAsync(
 		string organizationId,
 		string id,
@@ -72,6 +76,7 @@ public interface IOrganizationsCertificatesRadSecDeviceCertificateAuthorities
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationCertificatesRadSecDeviceCertificateAuthorityRevocationList")]
 	[Get("/organizations/{organizationId}/certificates/radSec/deviceCertificateAuthorities/{id}/revocationList")]
+	[Obsolete("This route is no longer in the Meraki API. Use Organizations.Wireless.Devices.Radsec.Certificates (/organizations/{organizationId}/wireless/devices/radsec/certificates/authorities).")]
 	Task<OrganizationCertificatesRadSecDeviceCertificateAuthorityRevocationList> GetOrganizationCertificatesRadSecDeviceCertificateAuthorityRevocationListAsync(
 		string organizationId,
 		string id,
@@ -87,6 +92,7 @@ public interface IOrganizationsCertificatesRadSecDeviceCertificateAuthorities
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationCertificatesRadSecDeviceCertificateAuthorityRevocationListDeltas")]
 	[Get("/organizations/{organizationId}/certificates/radSec/deviceCertificateAuthorities/{id}/revocationList/deltas")]
+	[Obsolete("This route is no longer in the Meraki API. Use Organizations.Wireless.Devices.Radsec.Certificates (/organizations/{organizationId}/wireless/devices/radsec/certificates/authorities).")]
 	Task<OrganizationCertificatesRadSecDeviceCertificateAuthorityRevocationListDeltas> GetOrganizationCertificatesRadSecDeviceCertificateAuthorityRevocationListDeltasAsync(
 		string organizationId,
 		string id,
