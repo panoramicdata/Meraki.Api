@@ -106,6 +106,7 @@ public interface IOrganizationsNetworks
 	/// <returns></returns>
 	[ApiOperationId("getNetworkMove")]
 	[Get("/organizations/{organizationId}/networks/moves/{networkMoveId}")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Use GetNetworkMovesAsync; the spec filters that list by moveIds instead.")]
 	Task<NetworkMoveDetailed> GetNetworkMoveAsync(
 		string organizationId,
 		string networkMoveId,

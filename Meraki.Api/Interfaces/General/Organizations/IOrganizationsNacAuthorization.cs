@@ -13,7 +13,7 @@ public interface IOrganizationsNacAuthorization
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationNacAuthorizationPolicysets")]
 	[Get("/organizations/{organizationId}/nac/authorization/policysets")]
-	[Obsolete("This route is no longer in the Meraki API. Use GetOrganizationNacAuthorizationPoliciesAsync (GET /organizations/{organizationId}/nac/authorization/policies).")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Use GetOrganizationNacAuthorizationPoliciesAsync (GET /organizations/{organizationId}/nac/authorization/policies).")]
 	Task<List<OrganizationNacAuthorizationPolicySet>> GetOrganizationNacAuthorizationPolicySetsAsync(
 		string organizationId,
 		CancellationToken cancellationToken = default
@@ -28,6 +28,7 @@ public interface IOrganizationsNacAuthorization
 	/// <param name="organizationId">Organization ID</param>
 	/// <param name="policyIds">Optional filter by policy IDs</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The NAC authorization policies</returns>
 	[ApiOperationId("getOrganizationNacAuthorizationPolicies")]
 	[Get("/organizations/{organizationId}/nac/authorization/policies")]
 	Task<List<OrganizationNacAuthorizationPolicy>> GetOrganizationNacAuthorizationPoliciesAsync(
@@ -46,9 +47,10 @@ public interface IOrganizationsNacAuthorization
 	/// <param name="policyId">Policy ID</param>
 	/// <param name="request">The rule to create</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The created rule</returns>
 	[ApiOperationId("createOrganizationNacAuthorizationPolicyRule")]
 	[Post("/organizations/{organizationId}/nac/authorization/policies/{policyId}/rules")]
-	Task<OrganizationNacAuthorizationPolicyRuleResult> CreateOrganizationNacAuthorizationPolicyRuleAsync(
+	Task<OrganizationNacAuthorizationPolicyRuleResponse> CreateOrganizationNacAuthorizationPolicyRuleAsync(
 		string organizationId,
 		string policyId,
 		[Body] OrganizationNacAuthorizationPolicyRuleCreateUpdateRequest request,
@@ -66,9 +68,10 @@ public interface IOrganizationsNacAuthorization
 	/// <param name="ruleId">Rule ID</param>
 	/// <param name="request">The rule changes</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The updated rule</returns>
 	[ApiOperationId("updateOrganizationNacAuthorizationPolicyRule")]
 	[Put("/organizations/{organizationId}/nac/authorization/policies/{policyId}/rules/{ruleId}")]
-	Task<OrganizationNacAuthorizationPolicyRuleResult> UpdateOrganizationNacAuthorizationPolicyRuleAsync(
+	Task<OrganizationNacAuthorizationPolicyRuleResponse> UpdateOrganizationNacAuthorizationPolicyRuleAsync(
 		string organizationId,
 		string policyId,
 		string ruleId,

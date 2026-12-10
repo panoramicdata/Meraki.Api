@@ -4,12 +4,12 @@ namespace Meraki.Api.Data;
 /// The authorization policy set associated to a rule
 /// </summary>
 [DataContract]
-public class OrganizationNacAuthorizationPolicyRuleResultPolicySet
+public class OrganizationNacAuthorizationPolicyRuleResponsePolicyset
 {
 	/// <summary>
 	/// ID of the authorization policy set associated to the rule
 	/// </summary>
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "policysetId")]
-	public string PolicySetId { get; set; } = string.Empty;
+	public string PolicysetId { get; set; } = string.Empty;
 }

@@ -72,7 +72,7 @@ public interface INetworksApplianceUmbrella
 	/// <returns></returns>
 	[ApiOperationId("excludeNetworkApplianceUmbrellaDomains")]
 	[Put("/networks/{networkId}/appliance/umbrella/excludeDomains")]
-	[Obsolete("This route is no longer in the Meraki API. Use ExclusionsNetworkApplianceUmbrellaDomainsAsync (PUT /networks/{networkId}/appliance/umbrella/domains/exclusions).")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Use ExclusionsNetworkApplianceUmbrellaDomainsAsync (PUT /networks/{networkId}/appliance/umbrella/domains/exclusions).")]
 	Task<NetworkUmbrellaAccountActionResponse> ExcludeNetworkApplianceUmbrellaDomainsAsync(
 		string networkId,
 		[Body] NetworkUmbrellaAccountExcludeDomainsRequest request,
@@ -104,6 +104,7 @@ public interface INetworksApplianceUmbrella
 	/// <param name="networkId">Network ID</param>
 	/// <param name="request">The domain names to exclude</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The domain names now excluded</returns>
 	[ApiOperationId("exclusionsNetworkApplianceUmbrellaDomains")]
 	[Put("/networks/{networkId}/appliance/umbrella/domains/exclusions")]
 	Task<NetworkApplianceUmbrellaDomainsExclusions> ExclusionsNetworkApplianceUmbrellaDomainsAsync(
@@ -121,6 +122,7 @@ public interface INetworksApplianceUmbrella
 	/// <param name="networkId">Network ID</param>
 	/// <param name="request">The Umbrella policy to add</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The network and the Umbrella policies now applied to it</returns>
 	[ApiOperationId("addNetworkApplianceUmbrellaPolicies")]
 	[Post("/networks/{networkId}/appliance/umbrella/policies/add")]
 	Task<NetworkApplianceUmbrellaPolicies> AddNetworkApplianceUmbrellaPoliciesAsync(
@@ -154,6 +156,7 @@ public interface INetworksApplianceUmbrella
 	/// <param name="networkId">Network ID</param>
 	/// <param name="request">Whether protection is enabled</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The Umbrella protection state of the network</returns>
 	[ApiOperationId("protectionNetworkApplianceUmbrella")]
 	[Put("/networks/{networkId}/appliance/umbrella/protection")]
 	Task<NetworkApplianceUmbrellaProtection> ProtectionNetworkApplianceUmbrellaAsync(

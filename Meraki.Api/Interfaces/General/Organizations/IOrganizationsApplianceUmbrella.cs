@@ -17,6 +17,7 @@ public interface IOrganizationsApplianceUmbrella
 	/// <param name="endingBefore">A token used by the server to indicate the end of the page. This parameter should not be defined by client applications.</param>
 	/// <param name="networkIds">Filter results to only the given network IDs</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>A page of Umbrella policies applied, by network</returns>
 	[ApiOperationId("getOrganizationApplianceUmbrellaPoliciesByNetwork")]
 	[Get("/organizations/{organizationId}/appliance/umbrella/policies/byNetwork")]
 	Task<OrganizationApplianceUmbrellaPoliciesByNetwork> GetOrganizationApplianceUmbrellaPoliciesByNetworkAsync(

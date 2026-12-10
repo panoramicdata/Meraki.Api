@@ -12,7 +12,7 @@ public interface INetworksCampusGateway
 	/// <param name="campusGatewayClusterCreateRequest">Campus Gateway Cluster Request</param>
 	/// <param name="cancellationToken">Cancellation Token</param>
 	/// <returns></returns>
-	[ApiOperationId("createCampusGatewayCluster")]
+	[ApiOperationId("createNetworkCampusGatewayCluster")]
 	[Post("/networks/{networkId}/campusGateway/clusters")]
 	public Task<NetworksCampusGatewayCluster> CreateCampusGatewayClusterAsync(
 		string networkId,
@@ -29,7 +29,7 @@ public interface INetworksCampusGateway
 	/// <param name="campusGatewayClusterUpdateRequest"></param>
 	/// <param name="cancellationToken">Cancellation Token</param>
 	/// <returns></returns>
-	[ApiOperationId("updateCampusGatewayCluster")]
+	[ApiOperationId("updateNetworkCampusGatewayCluster")]
 	[Put("/networks/{networkId}/campusGateway/clusters/{clusterId}")]
 	public Task<NetworksCampusGatewayCluster> UpdateCampusGatewayClusterAsync(
 		string networkId,

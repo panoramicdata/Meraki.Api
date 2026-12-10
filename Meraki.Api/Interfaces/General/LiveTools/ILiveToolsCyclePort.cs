@@ -15,7 +15,7 @@ public interface ILiveToolsCyclePort
 	/// <returns></returns>
 	[ApiOperationId("createDeviceLiveToolsCyclePort")]
 	[Post("/devices/{serial}/liveTools/cyclePort")]
-	[Obsolete("This route is no longer in the Meraki API. Use CreateDeviceLiveToolsPortsCycleAsync (POST /devices/{serial}/liveTools/ports/cycle).")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Use CreateDeviceLiveToolsPortsCycleAsync (POST /devices/{serial}/liveTools/ports/cycle).")]
 	Task<DeviceLiveToolsCyclePortCreateResponse> CreateDeviceLiveToolsCyclePortAsync(
 		string serial,
 		[Body] DeviceLiveToolsCyclePortCreateRequest request,
@@ -31,7 +31,7 @@ public interface ILiveToolsCyclePort
 	/// <returns></returns>
 	[ApiOperationId("getDeviceLiveToolsCyclePort")]
 	[Get("/devices/{serial}/liveTools/cyclePort/{id}")]
-	[Obsolete("This route is no longer in the Meraki API. Use GetDeviceLiveToolsPortsCycleAsync (GET /devices/{serial}/liveTools/ports/cycle/{id}).")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Use GetDeviceLiveToolsPortsCycleAsync (GET /devices/{serial}/liveTools/ports/cycle/{id}).")]
 	Task<DeviceLiveToolsCyclePortGetResponse> GetDeviceLiveToolsCyclePortAsync(
 		string serial,
 		string id,
@@ -45,6 +45,7 @@ public interface ILiveToolsCyclePort
 	/// <param name="serial">Device serial</param>
 	/// <param name="request">The ports to cycle and optional callback</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The queued cycle port job</returns>
 	[ApiOperationId("createDeviceLiveToolsPortsCycle")]
 	[Post("/devices/{serial}/liveTools/ports/cycle")]
 	Task<DeviceLiveToolsCyclePortCreateResponse> CreateDeviceLiveToolsPortsCycleAsync(
@@ -60,6 +61,7 @@ public interface ILiveToolsCyclePort
 	/// <param name="serial">Device serial</param>
 	/// <param name="id">ID of the cycle port job</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The cycle port job</returns>
 	[ApiOperationId("getDeviceLiveToolsPortsCycle")]
 	[Get("/devices/{serial}/liveTools/ports/cycle/{id}")]
 	Task<DeviceLiveToolsCyclePortGetResponse> GetDeviceLiveToolsPortsCycleAsync(

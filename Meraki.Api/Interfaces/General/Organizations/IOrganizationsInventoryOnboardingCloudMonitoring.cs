@@ -14,6 +14,7 @@ public interface IOrganizationsInventoryOnboardingCloudMonitoring
 	/// <returns></returns>
 	[ApiOperationId("createOrganizationInventoryOnboardingCloudMonitoringExportEvent")]
 	[Post("/organizations/{organizationId}/inventory/onboarding/cloudMonitoring/exportEvents")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). The spec has no replacement.")]
 	Task CreateOrganizationInventoryOnboardingCloudMonitoringExportEventAsync(
 		string organizationId,
 		[Body] OrganizationsInventoryOnboardingCloudMonitoringExportEventCreateRequest request,
@@ -28,6 +29,7 @@ public interface IOrganizationsInventoryOnboardingCloudMonitoring
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationInventoryOnboardingCloudMonitoringImports")]
 	[Get("/organizations/{organizationId}/inventory/onboarding/cloudMonitoring/imports")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). The spec has no replacement.")]
 	Task<List<OrganizationsInventoryOnboardingCloudMonitoringImport>> GetOrganizationInventoryOnboardingCloudMonitoringImportsAsync(
 		string organizationId,
 		CancellationToken cancellationToken = default);
@@ -42,6 +44,7 @@ public interface IOrganizationsInventoryOnboardingCloudMonitoring
 	/// <returns></returns>
 	[ApiOperationId("createOrganizationInventoryOnboardingCloudMonitoringImport")]
 	[Post("/organizations/{organizationId}/inventory/onboarding/cloudMonitoring/imports")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). The spec has no replacement.")]
 	Task<List<OrganizationsInventoryOnboardingCloudMonitoringCreateResponseItem>> CreateOrganizationInventoryOnboardingCloudMonitoringImportAsync(
 		string organizationId,
 		[Body] OrganizationsInventoryOnboardingCloudMonitoringImportCreateRequest request,
@@ -56,6 +59,7 @@ public interface IOrganizationsInventoryOnboardingCloudMonitoring
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationInventoryOnboardingCloudMonitoringNetworks")]
 	[Get("/organizations/{organizationId}/inventory/onboarding/cloudMonitoring/networks")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). The spec has no replacement.")]
 	Task<OrganizationInventoryOnboardingCloudMonitoringNetworks> GetOrganizationInventoryOnboardingCloudMonitoringNetworksAsync(
 		string organizationId,
 		CancellationToken cancellationToken = default);
@@ -70,6 +74,7 @@ public interface IOrganizationsInventoryOnboardingCloudMonitoring
 	/// <returns></returns>
 	[ApiOperationId("createOrganizationInventoryOnboardingCloudMonitoringPrepare")]
 	[Post("/organizations/{organizationId}/inventory/onboarding/cloudMonitoring/prepare")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). The spec has no replacement.")]
 	Task<List<OrganizationInventoryOnboardingCloudMonitoringPrepareItem>> CreateOrganizationInventoryOnboardingCloudMonitoringPrepareAsync(
 		string organizationId,
 		[Body] OrganizationInventoryOnboardingCloudMonitoringPrepareCreateRequest request,

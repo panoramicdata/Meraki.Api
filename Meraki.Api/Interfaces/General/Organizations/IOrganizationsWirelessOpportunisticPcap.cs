@@ -14,6 +14,7 @@ public interface IOrganizationsWirelessOpportunisticPcap
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationWirelessOpportunisticPcapByNetwork")]
 	[Get("/organizations/{organizationId}/wireless/opportunisticPcap/byNetwork")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Use Organizations.Devices.PacketCapture.GetOrganizationDevicesPacketCaptureOpportunisticByNetworkAsync (GET /organizations/{organizationId}/devices/packetCapture/opportunistic/byNetwork).")]
 	Task<List<OrganizationWirelessOpportunisticPcap>> GetOrganizationWirelessOpportunisticPcapByNetworkAsync(
 		string organizationId,
 		CancellationToken cancellationToken = default

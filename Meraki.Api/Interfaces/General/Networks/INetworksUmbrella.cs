@@ -13,6 +13,7 @@ public interface INetworksUmbrella
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">Network ID</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The network-wide Umbrella account settings</returns>
 	[ApiOperationId("getNetworkUmbrellaAccount")]
 	[Get("/networks/{networkId}/umbrella/account")]
 	Task<NetworkUmbrellaAccount> GetNetworkUmbrellaAccountAsync(
@@ -29,6 +30,7 @@ public interface INetworksUmbrella
 	/// <param name="networkId">Network ID</param>
 	/// <param name="request">The Umbrella API key and secret</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The updated network-wide Umbrella account settings</returns>
 	[ApiOperationId("updateNetworkUmbrellaAccount")]
 	[Put("/networks/{networkId}/umbrella/account")]
 	Task<NetworkUmbrellaAccount> UpdateNetworkUmbrellaAccountAsync(
@@ -45,6 +47,7 @@ public interface INetworksUmbrella
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">Network ID</param>
 	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The Umbrella policy</returns>
 	[ApiOperationId("getNetworkUmbrellaPolicies")]
 	[Get("/networks/{networkId}/umbrella/policies")]
 	Task<NetworkUmbrellaPolicy> GetNetworkUmbrellaPoliciesAsync(

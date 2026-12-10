@@ -4,7 +4,7 @@ namespace Meraki.Api.Data;
 /// A NAC authorization rule as returned after it is created or updated
 /// </summary>
 [DataContract]
-public class OrganizationNacAuthorizationPolicyRuleResult
+public class OrganizationNacAuthorizationPolicyRuleResponse
 {
 	/// <summary>
 	/// ID of the authorization rule
@@ -18,7 +18,7 @@ public class OrganizationNacAuthorizationPolicyRuleResult
 	/// </summary>
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "policyset")]
-	public OrganizationNacAuthorizationPolicyRuleResultPolicySet? PolicySet { get; set; }
+	public OrganizationNacAuthorizationPolicyRuleResponsePolicyset? Policyset { get; set; }
 
 	/// <summary>
 	/// Name of the authorization rule

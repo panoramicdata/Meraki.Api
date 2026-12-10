@@ -25,7 +25,7 @@ public interface IApplianceTrafficShapingRules
 	/// <param name="networkId">The network id</param>
 	/// <param name="trafficShapingRule"></param>
 	/// <param name="cancellationToken"></param>
-	[ApiOperationId("getNetworkApplianceTrafficShapingRules")]
+	[ApiOperationId("updateNetworkApplianceTrafficShapingRules")]
 	[Put("/networks/{networkId}/appliance/trafficShaping/rules")]
 	Task<NetworkApplianceTrafficShapingRule> UpdateNetworkApplianceTrafficShapingRulesAsync(
 		string networkId,

@@ -7,18 +7,18 @@ namespace Meraki.Api.Data;
 public class OrganizationNacAuthorizationPolicyRuleAuthorizationProfileIpsk
 {
 	/// <summary>
-	/// iPSK value. Masked in responses
+	/// iPSK value. Masked in responses; leave null with IsMasked true to keep the configured key
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadWrite)]
 	[DataMember(Name = "value")]
-	public string Value { get; set; } = string.Empty;
+	public string? Value { get; set; }
 
 	/// <summary>
 	/// iPSK value type
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadWrite)]
 	[DataMember(Name = "type")]
-	public string Type { get; set; } = string.Empty;
+	public string? Type { get; set; }
 
 	/// <summary>
 	/// True when the iPSK is configured but masked; in a request, true preserves the configured value

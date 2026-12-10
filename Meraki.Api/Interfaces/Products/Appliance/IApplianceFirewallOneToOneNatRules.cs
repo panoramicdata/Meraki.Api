@@ -11,7 +11,7 @@ public interface IApplianceFirewallOneToOneNatRules
 	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
 	/// <param name="networkId">The network id</param>
 	/// <param name="cancellationToken"></param>
-	[ApiOperationId("updateNetworkApplianceFirewallOneToManyNatRules")]
+	[ApiOperationId("getNetworkApplianceFirewallOneToOneNatRules")]
 	[Get("/networks/{networkId}/appliance/firewall/oneToOneNatRules")]
 	Task<OneToOneNatRules> GetNetworkApplianceFirewallOneToOneNatRulesAsync(
 		string networkId,

@@ -13,6 +13,7 @@ public interface IOrganizationsNetworkDevices
 	/// <param name="cancellationToken">Cancellation Token</param>
 	/// <returns></returns>
 	[Get("/organizations/{organizationId}/networkDevices/{originId}/policies")]
+	[Obsolete("This route is a Secure Connect API route, not a Dashboard API one, so this client cannot reach it. Use SecureConnect.Deployments.NetworkDevices.ListNetworkDevicePoliciesAsync.")]
 	Task<List<NetworkDevicePolicy>> ListNetworkDevicePoliciesAsync(
 	string organizationId,
 	string originId,

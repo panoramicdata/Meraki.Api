@@ -1,7 +1,7 @@
 namespace Meraki.Api.Data;
 
 /// <summary>
-/// Request to delete a rule from a NAC authorization policy
+/// Request to delete a rule from a NAC authorization policy. The body is optional in the spec: pass new() to send no version.
 /// </summary>
 [DataContract]
 public class OrganizationNacAuthorizationPolicyRuleDeleteRequest

@@ -10,13 +10,13 @@ public class OrganizationNacAuthorizationPolicyRuleCreateUpdateRequest
 	/// Name of Authorization rule
 	/// </summary>
 	[DataMember(Name = "name")]
-	public string? Name { get; set; }
+	public string Name { get; set; } = string.Empty;
 
 	/// <summary>
 	/// Rank of Authorization rule
 	/// </summary>
 	[DataMember(Name = "rank")]
-	public int? Rank { get; set; }
+	public int Rank { get; set; }
 
 	/// <summary>
 	/// Enabled status of authorization rule. Default is False.
@@ -34,7 +34,7 @@ public class OrganizationNacAuthorizationPolicyRuleCreateUpdateRequest
 	/// Authorization profile associated with the rule. Result is required.
 	/// </summary>
 	[DataMember(Name = "authorizationProfile")]
-	public OrganizationNacAuthorizationPolicyRuleAuthorizationProfile? AuthorizationProfile { get; set; }
+	public OrganizationNacAuthorizationPolicyRuleAuthorizationProfile AuthorizationProfile { get; set; } = new();
 
 	/// <summary>
 	/// Condition of Authorization rule
