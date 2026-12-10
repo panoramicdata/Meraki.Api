@@ -2,6 +2,54 @@
 
 ## Unreleased
 
+- **Methods whose verb or route did not match Meraki's OpenAPI spec are fixed** (checked against GA 1.77.0
+  and beta 1.77.0-beta.1). Each is listed by Meraki operation id.
+  - **Breaking:** `disconnectNetworkApplianceUmbrellaAccount`: `DisconnectNetworkApplianceUmbrellaAccountAsync`
+    now sends `POST`, not `DELETE`, to `/networks/{networkId}/appliance/umbrella/account/disconnect`. The spec
+    documents a 204 with no body, so the method now returns `Task` instead of
+    `Task<NetworkUmbrellaAccountActionResponse>`. Code that read the result no longer compiles.
+  - `exclusionsNetworkApplianceUmbrellaDomains`: new `ExclusionsNetworkApplianceUmbrellaDomainsAsync`
+    (`PUT /networks/{networkId}/appliance/umbrella/domains/exclusions`), returning the excluded domains.
+    `ExcludeNetworkApplianceUmbrellaDomainsAsync` (`.../umbrella/excludeDomains`, not in either spec) is `[Obsolete]`.
+  - `addNetworkApplianceUmbrellaPolicies`, `removeNetworkApplianceUmbrellaPolicies` and
+    `protectionNetworkApplianceUmbrella`: new methods on `Networks.Appliance.Umbrella`.
+  - `getOrganizationApplianceUmbrellaPoliciesByNetwork` (beta): new `Organizations.Appliance.Umbrella`.
+  - `getNetworkUmbrellaAccount`, `updateNetworkUmbrellaAccount` and `getNetworkUmbrellaPolicies` (beta): new
+    `Networks.Umbrella`. The spec documents `getNetworkUmbrellaPolicies` as returning a single policy object,
+    and it is modelled that way; it has not been checked against a live response.
+  - `getOrganizationNacAuthorizationPolicies` (beta): new `GetOrganizationNacAuthorizationPoliciesAsync`
+    (`GET /organizations/{organizationId}/nac/authorization/policies`) with `OrganizationNacAuthorizationPolicy`
+    (`policyId`; rule `rank` is nullable). `createOrganizationNacAuthorizationPolicyRule`,
+    `updateOrganizationNacAuthorizationPolicyRule` and `deleteOrganizationNacAuthorizationPolicyRule` are added.
+    In a rule request, `name`, `rank` and `authorizationProfile` are required, as the spec has them. A masked
+    iPSK is kept by sending `IsMasked = true` with no value. `GetOrganizationNacAuthorizationPolicySetsAsync`
+    (`.../nac/authorization/policysets`) is `[Obsolete]`.
+  - `createDeviceLiveToolsPortsCycle` and `getDeviceLiveToolsPortsCycle`: new
+    `CreateDeviceLiveToolsPortsCycleAsync` and `GetDeviceLiveToolsPortsCycleAsync` on `LiveTools.CyclePort`
+    (`/devices/{serial}/liveTools/ports/cycle`). The `liveTools/cyclePort` methods are `[Obsolete]`.
+  - `getOrganizationDevicesPacketCaptureOpportunisticByNetwork` (beta): new
+    `GetOrganizationDevicesPacketCaptureOpportunisticByNetworkAsync` on `Organizations.Devices.PacketCapture`.
+    `GetOrganizationWirelessOpportunisticPcapByNetworkAsync` (`.../wireless/opportunisticPcap/byNetwork`) is `[Obsolete]`.
+  - Other methods whose routes are in neither spec are `[Obsolete]`, each naming its successor where the spec has one:
+    - the six `/organizations/{organizationId}/certificates/radSec/deviceCertificateAuthorities` methods
+      (`Organizations.Wireless.Devices.Radsec.Certificates`)
+    - the four `sase/connectivity` methods (their `sase/networks/eligible` and `sase/sites` successors are
+      not yet in this library)
+    - the five `inventory/onboarding/cloudMonitoring` methods (no replacement)
+    - `GetNetworkMoveAsync` (`getNetworkMoves` filters by `moveIds`)
+    - `Organizations.NewtworkDevices.ListNetworkDevicePoliciesAsync`, a Secure Connect route sent to the Dashboard
+      API (use `SecureConnect.Deployments.NetworkDevices`)
+- **17 `[ApiOperationId]` labels now name the operation their method actually calls.** Four named a different
+  operation: a GET was labelled with an update, and three updates were labelled with a get or a create. The
+  rest drifted from Meraki's naming:
+  - `createOrganizationCertificatesImport` is now `importOrganizationCertificates`.
+  - Several had singular/plural drift: switch port schedules, firmware upgrade staged events and groups,
+    campus gateway clusters, appliance port, Secure Connect sites.
+
+  This changes only the internal attribute that maps methods to operation ids, not any route or signature.
+
+  Offline tests are in `Meraki.Api.Test.Client.SpecRouteAlignmentTests`.
+
 - **`GetEndOfLifeDetailsAsync` now reads every product family's table.** Meraki's end-of-life page has one table per family (switches, access points, MX, Z-Series, MG, cameras and so on; 21 tables on 2026-11-23), and only the first (switches) was read, so 23 of about 174 rows were returned. `ParseEndOfLifeDetails` now reads the rows of every table.
 
 - **Six response members that the API returns but the models lacked are now modelled**, so they are

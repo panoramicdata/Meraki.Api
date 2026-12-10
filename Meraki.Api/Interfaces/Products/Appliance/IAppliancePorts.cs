@@ -41,7 +41,7 @@ public interface IAppliancePorts
 	/// <param name="portId">The appliance port id</param>
 	/// <param name="appliancePort">Body for updating the per-port VLAN settings</param>
 	/// <param name="cancellationToken"></param>
-	[ApiOperationId("updateNetworkAppliancePorts")]
+	[ApiOperationId("updateNetworkAppliancePort")]
 	[Put("/networks/{networkId}/appliance/ports/{portId}")]
 	Task<AppliancePort> UpdateNetworkAppliancePortAsync(
 		string networkId,

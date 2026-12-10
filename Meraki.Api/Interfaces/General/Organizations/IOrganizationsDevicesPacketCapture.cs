@@ -268,4 +268,29 @@ public interface IOrganizationsDevicesPacketCapture
 		string packetId,
 		string id,
 		CancellationToken cancellationToken = default);
+
+	/// <summary>
+	/// List the Opportunistic Pcap settings of an organization by network.
+	/// This endpoint is in beta.
+	/// GET /organizations/{organizationId}/devices/packetCapture/opportunistic/byNetwork
+	/// </summary>
+	/// <exception cref="ApiException">Thrown when fails to make API call</exception>
+	/// <param name="organizationId">Organization ID</param>
+	/// <param name="networkIds">Optional filter by network IDs</param>
+	/// <param name="perPage">The number of entries per page returned</param>
+	/// <param name="startingAfter">A token used by the server to indicate the start of the page. This parameter should not be defined by client applications.</param>
+	/// <param name="endingBefore">A token used by the server to indicate the end of the page. This parameter should not be defined by client applications.</param>
+	/// <param name="sortOrder">Sorted order of entries: ascending or descending</param>
+	/// <param name="cancellationToken">The cancellation token</param>
+	/// <returns>The Opportunistic Pcap settings of each network</returns>
+	[ApiOperationId("getOrganizationDevicesPacketCaptureOpportunisticByNetwork")]
+	[Get("/organizations/{organizationId}/devices/packetCapture/opportunistic/byNetwork")]
+	Task<List<OrganizationDevicesPacketCaptureOpportunisticByNetwork>> GetOrganizationDevicesPacketCaptureOpportunisticByNetworkAsync(
+		string organizationId,
+		[AliasAs("networkIds[]")] List<string>? networkIds = null,
+		int? perPage = null,
+		string? startingAfter = null,
+		string? endingBefore = null,
+		string? sortOrder = null,
+		CancellationToken cancellationToken = default);
 }

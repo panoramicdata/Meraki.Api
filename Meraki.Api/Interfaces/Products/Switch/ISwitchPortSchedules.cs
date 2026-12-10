@@ -24,7 +24,7 @@ public interface ISwitchPortSchedules
 	/// <param name="networkId">The network id</param>
 	/// <param name="createNetworkSwitchPortSchedule"></param>
 	/// <param name="cancellationToken"></param>
-	[ApiOperationId("createNetworkSwitchPortSchedules")]
+	[ApiOperationId("createNetworkSwitchPortSchedule")]
 	[Post("/networks/{networkId}/switch/portSchedules")]
 	Task<SwitchPortSchedule> CreateNetworkSwitchPortScheduleAsync(
 		string networkId,
@@ -40,7 +40,7 @@ public interface ISwitchPortSchedules
 	/// <param name="portScheduleId">The port schedule id</param>
 	/// <param name="updateNetworkSwitchPortSchedule"></param>
 	/// <param name="cancellationToken"></param>
-	[ApiOperationId("updateNetworkSwitchPortSchedules")]
+	[ApiOperationId("updateNetworkSwitchPortSchedule")]
 	[Put("/networks/{networkId}/switch/portSchedules/{portScheduleId}")]
 	Task<SwitchPortSchedule> UpdateNetworkSwitchPortScheduleAsync(
 		string networkId,
@@ -56,7 +56,7 @@ public interface ISwitchPortSchedules
 	/// <param name="networkId">The network id</param>
 	/// <param name="portScheduleId">The port schedule id</param>
 	/// <param name="cancellationToken"></param>
-	[ApiOperationId("deleteNetworkSwitchPortSchedules")]
+	[ApiOperationId("deleteNetworkSwitchPortSchedule")]
 	[Delete("/networks/{networkId}/switch/portSchedules/{portScheduleId}")]
 	Task DeleteNetworkSwitchPortScheduleAsync(
 		string networkId,

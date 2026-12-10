@@ -18,6 +18,12 @@ public class OrganizationsApplianceSection
 	public IOrganizationsApplianceSdwan Sdwan { get; internal set; } = null!;
 
 	/// <summary>
+	/// Umbrella policies applied to MX networks in the organization
+	/// </summary>
+
+	public IOrganizationsApplianceUmbrella Umbrella { get; internal set; } = null!;
+
+	/// <summary>
 	/// Gets the uplinks
 	/// </summary>
 

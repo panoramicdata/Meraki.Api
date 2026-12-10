@@ -49,7 +49,7 @@ public interface IOrganizationsCertificates
 	/// <param name="request"></param>
 	/// <param name="cancellationToken"></param>
 	/// <returns></returns>
-	[ApiOperationId("createOrganizationCertificatesImport")]
+	[ApiOperationId("importOrganizationCertificates")]
 	[Post("/organizations/{organizationId}/certificates/import")]
 	Task<OrganizationCertificates> CreateOrganizationCertificatesImportAsync(string organizationId, OrganizationCertificatesImportRequest request, CancellationToken cancellationToken = default);
 

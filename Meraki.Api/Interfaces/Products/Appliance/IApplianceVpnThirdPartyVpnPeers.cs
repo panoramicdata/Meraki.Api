@@ -24,7 +24,7 @@ public interface IApplianceVpnThirdPartyVpnPeers
 	/// <param name="organizationId">The organization id</param>
 	/// <param name="peerList"></param>
 	/// <param name="cancellationToken"></param>
-	[ApiOperationId("getOrganizationApplianceVpnThirdPartyVPNPeers")]
+	[ApiOperationId("updateOrganizationApplianceVpnThirdPartyVPNPeers")]
 	[Put("/organizations/{organizationId}/appliance/vpn/thirdPartyVPNPeers")]
 	Task<ThirdPartyVpnPeers> UpdateOrganizationApplianceVpnThirdPartyVPNPeersAsync(
 		string organizationId,

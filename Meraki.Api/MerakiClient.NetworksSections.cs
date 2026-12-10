@@ -49,6 +49,7 @@ public partial class MerakiClient
 			TrafficAnalysis = RefitFor(Networks.TrafficAnalysis),
 			VlanProfiles = RefitFor(Networks.VlanProfiles),
 			TrafficShaping = BuildNetworksTrafficShapingSection(),
+			Umbrella = RefitFor(Networks.Umbrella),
 			Webhooks = BuildNetworksWebhooksSection(),
 			Wireless = BuildNetworksWirelessSection()
 		};
@@ -101,6 +102,7 @@ public partial class MerakiClient
 		{
 			Dns = BuildOrganizationsApplianceDnsSection(),
 			Sdwan = RefitFor(Organizations.Appliance.Sdwan),
+			Umbrella = RefitFor(Organizations.Appliance.Umbrella),
 			Uplinks = new()
 			{
 				Usage = RefitFor(Organizations.Appliance.Uplinks.Usage)

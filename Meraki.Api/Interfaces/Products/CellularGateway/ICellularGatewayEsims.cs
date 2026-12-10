@@ -86,7 +86,7 @@ public interface ICellularGatewayEsims
 	/// <param name="accountId">Account ID</param>
 	/// <param name="networkCellularGatewayEsimUpdateRequest">The update request</param>
 	/// <param name="cancellationToken"></param>
-	[ApiOperationId("createOrganizationCellularGatewayEsimsServiceProvidersAccount")]
+	[ApiOperationId("updateOrganizationCellularGatewayEsimsServiceProvidersAccount")]
 	[Put("/organizations/{organizationId}/cellularGateway/esims/serviceProviders/accounts/{accountId}")]
 	Task<NetworkCellularGatewayEsimsServiceProviderAccount> UpdateOrganizationCellularGatewayEsimsServiceProvidersAccountAsync(
 		string organizationId,

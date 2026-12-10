@@ -52,7 +52,7 @@ public interface INetworksFirmwareUpgrades
 	/// <param name="createNetworkFirmwareUpgradesStagedEvents"></param>
 	/// <param name="cancellationToken">The Cancellation Token</param>
 	/// <returns></returns>
-	[ApiOperationId("createNetworkFirmwareUpgradesStagedEvents")]
+	[ApiOperationId("createNetworkFirmwareUpgradesStagedEvent")]
 	[Post("/networks/{networkId}/firmwareUpgrades/staged/events")]
 	Task<NetworkFirmwareUpgradeStagedEvents> CreateNetworkFirmwareUpgradesStagedEventsAsync(
 		string networkId,
@@ -138,7 +138,7 @@ public interface INetworksFirmwareUpgrades
 	/// <param name="createNetworkFirmwareUpgradesStagedGroups"></param>
 	/// <param name="cancellationToken">The Cancellation Token</param>
 	/// <returns></returns>
-	[ApiOperationId("createNetworkFirmwareUpgradesStagedGroups")]
+	[ApiOperationId("createNetworkFirmwareUpgradesStagedGroup")]
 	[Post("/networks/{networkId}/firmwareUpgrades/staged/groups")]
 	Task<NetworkFirmwareUpgradesStagedGroup> CreateNetworkFirmwareUpgradesStagedGroupsAsync(
 		string networkId,
@@ -154,7 +154,7 @@ public interface INetworksFirmwareUpgrades
 	/// <param name="createNetworkFirmwareUpgradesStagedGroups"></param>
 	/// <param name="cancellationToken">The Cancellation Token</param>
 	/// <returns></returns>
-	[ApiOperationId("updateNetworkFirmwareUpgradesStagedGroups")]
+	[ApiOperationId("updateNetworkFirmwareUpgradesStagedGroup")]
 	[Put("/networks/{networkId}/firmwareUpgrades/staged/groups/{groupId}")]
 	Task<NetworkFirmwareUpgradesStagedGroupUpdateResponse> UpdateNetworkFirmwareUpgradesStagedGroupsAsync(
 		string networkId,
@@ -170,7 +170,7 @@ public interface INetworksFirmwareUpgrades
 	/// <param name="groupId"></param>
 	/// <param name="cancellationToken">The Cancellation Token</param>
 	/// <returns></returns>
-	[ApiOperationId("deleteNetworkFirmwareUpgradesStagedGroups")]
+	[ApiOperationId("deleteNetworkFirmwareUpgradesStagedGroup")]
 	[Delete("/networks/{networkId}/firmwareUpgrades/staged/groups/{groupId}")]
 	Task DeleteNetworkFirmwareUpgradesStagedGroupsAsync(
 		string networkId,
@@ -184,7 +184,7 @@ public interface INetworksFirmwareUpgrades
 	/// <param name="networkId">The network id</param>
 	/// <param name="cancellationToken">The Cancellation Token</param>
 	/// <returns></returns>
-	[ApiOperationId("getNetworkFirmwareUpgradesStagedGroupsOrder")]
+	[ApiOperationId("getNetworkFirmwareUpgradesStagedStages")]
 	[Get("/networks/{networkId}/firmwareUpgrades/staged/stages")]
 	Task<List<NetworkFirmwareUpgradesStagedStage>> GetNetworkFirmwareUpgradesStagedStagesAsync(
 		string networkId,

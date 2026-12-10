@@ -65,7 +65,7 @@ public interface IOrganizationsSecureConnectSites
 	/// <param name="secureConnectSite"></param>
 	/// <param name="cancellationToken"></param>
 	/// <returns></returns>
-	[ApiOperationId("deleteOrganizationSecureConnectSite")]
+	[ApiOperationId("deleteOrganizationSecureConnectSites")]
 	[Delete("/organizations/{organizationId}/secureConnect/sites")]
 	Task<SecureConnectSiteDeleteResponse> DeleteOrganizationSecureConnectSiteAsync(
 		string organizationId,

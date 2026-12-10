@@ -13,6 +13,7 @@ public interface IOrganizationsSaseConnectivity
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationSaseConnectivityEnrollableNetworks")]
 	[Get("/organizations/{organizationId}/sase/connectivity/enrollableNetworks")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Its successor, GET /organizations/{organizationId}/sase/networks/eligible, is not yet in this library.")]
 	Task<OrganizationsSaseConnectivityEnrollableNetworkResponse> GetOrganizationSaseConnectivityEnrollableNetworksAsync(
 		string organizationId,
 		CancellationToken cancellationToken = default
@@ -28,6 +29,7 @@ public interface IOrganizationsSaseConnectivity
 	/// <returns></returns>
 	[ApiOperationId("getOrganizationSaseConnectivitySite")]
 	[Get("/organizations/{organizationId}/sase/connectivity/sites/{id}")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Its successor, GET /organizations/{organizationId}/sase/sites, is not yet in this library.")]
 	Task<OrganizationsSaseConnectivityEnrollableNetwork> GetOrganizationSaseConnectivitySiteAsync(
 		string organizationId,
 		string id,
@@ -44,6 +46,7 @@ public interface IOrganizationsSaseConnectivity
 	/// <returns></returns>
 	[ApiOperationId("createOrganizationSaseConnectivitySitesBulkEnroll")]
 	[Post("/organizations/{organizationId}/sase/connectivity/sites/bulkEnroll")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Its successor, POST /organizations/{organizationId}/sase/sites/attach, is not yet in this library.")]
 	Task<OrganizationsSaseConnectivityEnrollableNetworkBulkEnrollResponse> CreateOrganizationSaseConnectivitySitesBulkEnrollAsync(
 		string organizationId,
 		[Body] OrganizationsSaseConnectivityEnrollableNetworkBulkEnrollRequest request,
@@ -60,6 +63,7 @@ public interface IOrganizationsSaseConnectivity
 	/// <returns></returns>
 	[ApiOperationId("deleteOrganizationSaseConnectivitySitesBulkDetach")]
 	[Delete("/organizations/{organizationId}/sase/connectivity/sites/bulkDetach")]
+	[Obsolete("This route is not in Meraki's OpenAPI spec (GA 1.77.0, beta 1.77.0-beta.1). Its successor, POST /organizations/{organizationId}/sase/sites/detach, is not yet in this library.")]
 	Task<OrganizationsSaseConnectivityEnrollableNetworkBulkDetachResponse> DeleteOrganizationSaseConnectivitySitesBulkDetachAsync(
 		string organizationId,
 		[Body] OrganizationsSaseConnectivityEnrollableNetworkBulkDetachRequest request,
