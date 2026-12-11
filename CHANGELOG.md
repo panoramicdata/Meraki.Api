@@ -87,6 +87,9 @@
 
   Offline tests are in `Meraki.Api.Test.Client.SharedHttpTransportTests`.
 
+- **`GetInfoFromSerialNumber` recognises serial prefix `Q4NH` as a `C8121-CW-G2`.** Serials seen in Meraki
+  inventory with this prefix previously returned the model `Unknown`.
+
 ## 1.74.100
 
 - **`GetModelType` recognises Catalyst 9350 switches.** Models such as `C9350-48HXN` returned `ModelType.Unknown`,
