@@ -342,5 +342,7 @@
 	// Added 2026-11-05 (serial seen in Meraki inventory but previously unmapped)
 	"Q3LQ": "MS130-24",
 	// Added 2026-12-03 (serial seen in Meraki inventory but previously unmapped)
-	"Q3NS": "MV33M"
+	"Q3NS": "MV33M",
+	// Added 2026-12-11 from DataMagic prod logs (serials seen in Meraki inventory but previously unmapped)
+	"Q4NH": "C8121-CW-G2"
 }
