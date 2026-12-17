@@ -72,6 +72,35 @@
 
   Offline tests are in `Meraki.Api.Test.Data.MissingMembers20261123Tests`.
 
+- **Eight response members that the API returns but the models lacked are now modelled**, so they are
+  captured instead of being reported as missing members (and no longer fail deserialization under
+  `JsonMissingMemberHandling.ThrowOnError`). Checked against the OpenAPI specs, GA 1.77.0 and beta 1.77.0-beta.2.
+  All are read-only except `Cidr`:
+  - From `GET /networks/{networkId}/appliance/vpn/siteToSiteVpn`:
+    - `Hub.Name`, the name of the hub network (beta spec, responses only).
+    - `Subnet.Name` and `Subnet.Type` (in neither spec). `vlan`, `route` and `anyconnectVpn` have been observed as types.
+    - `Subnet.Vrf` (new `SubnetVrf`: `name`; in neither spec). Only null has been observed.
+    - `Subnet.Addresses` (a list of the new `SubnetAddress`: `ipVersion`, `subnet`, `origin`, `pool`, `mask`;
+      in neither spec). `pool` and `mask` have only been observed as null.
+    - `SubnetNat.Legacy` (new `SubnetNatLegacy`, holding `oneToManyNat`, a new `SubnetNatLegacyOneToManyNat`:
+      `enabled`). The GA spec accepts `legacy` in updates but marks it deprecated and does not describe its
+      contents, so it is modelled read-only.
+  - `TrafficShapingVpnExclusionsCustomSource.Cidr` (GA spec, read and write), from
+    `GET /organizations/{organizationId}/appliance/trafficShaping/vpnExclusions/byNetwork`. A source uses either
+    `cidr` or `vlanId`, not both.
+  - `AirMarshalSettings.Scan` (new `AirMarshalSettingsScan`: `enabled`, `days`, `time`; in neither spec), from
+    `GET /organizations/{organizationId}/wireless/airMarshal/settings/byNetwork`. Only `false`, an empty list and
+    0 have been observed, so the element type of `days` and the units of `time` are undocumented.
+
+  Offline tests are in `Meraki.Api.Test.Data.MissingMembers20261217Tests`.
+
+- **Breaking: `TrafficShapingVpnExclusionsMajorApplication.Source` is now an object, not a string.** It is a
+  `TrafficShapingVpnExclusionsCustomSource` (`cidr`, `port`, `vlanId`), as the beta 1.77.0-beta.2 spec has it and
+  as custom and application rules already were. Code that assigns or reads it as a string no longer compiles.
+
+- **`TrafficShapingVpnExclusionsApplication`: `Protocol` and `Source` are now `ApiAccess.ReadWrite`, not `Read`.**
+  The GA 1.77.0 spec accepts both in the update request.
+
 - **`BasicRateLimiter` waits the whole window.** `Task.Delay` truncates to whole milliseconds, so a call over the limit
   could go through up to 1ms before the oldest call left the window. The wait is now rounded up. A wait that works out
   as zero or negative no longer reaches `Task.Delay`, which throws on a negative delay.

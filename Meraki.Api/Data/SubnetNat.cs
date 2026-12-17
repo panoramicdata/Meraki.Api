@@ -19,4 +19,12 @@ public class SubnetNat
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "remoteSubnet")]
 	public string? RemoteSubnet { get; set; }
+
+	/// <summary>
+	/// Legacy VPN NAT settings. Marked as deprecated in the Meraki OpenAPI spec, which does not describe its contents.
+	/// Modelled as read-only.
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "legacy")]
+	public SubnetNatLegacy? Legacy { get; set; }
 }

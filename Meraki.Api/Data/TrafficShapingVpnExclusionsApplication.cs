@@ -22,17 +22,15 @@ public class TrafficShapingVpnExclusionsApplication
 
 	/// <summary>
 	/// Protocol. Valid values are 'any', 'dns', 'icmp', 'tcp', 'udp'.
-	/// Undocumented, observed in responses only.
 	/// </summary>
-	[ApiAccess(ApiAccess.Read)]
+	[ApiAccess(ApiAccess.ReadWrite)]
 	[DataMember(Name = "protocol")]
 	public TrafficShapingVpnExclusionsCustomProtocol? Protocol { get; set; }
 
 	/// <summary>
 	/// Source for the VPN exclusion rule; same shape as a custom rule's source (e.g. a VLAN and port).
-	/// Undocumented, observed in responses only.
 	/// </summary>
-	[ApiAccess(ApiAccess.Read)]
+	[ApiAccess(ApiAccess.ReadWrite)]
 	[DataMember(Name = "source")]
 	public TrafficShapingVpnExclusionsCustomSource? Source { get; set; }
 }

@@ -27,4 +27,12 @@ public class Hub
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "vrfs")]
 	public List<HubVrf>? Vrfs { get; set; }
+
+	/// <summary>
+	/// The name of the hub network. Returned in responses only.
+	/// </summary>
+	[ApiForeignKey(typeof(Network))]
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "name")]
+	public string? Name { get; set; }
 }

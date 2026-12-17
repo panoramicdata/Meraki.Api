@@ -20,4 +20,11 @@ public class AirMarshalSettings
 	[ApiAccess(ApiAccess.Read)]
 	[DataMember(Name = "networkId")]
 	public string NetworkId { get; set; } = string.Empty;
+
+	/// <summary>
+	/// The Air Marshal scan settings. Undocumented property, observed in responses only.
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "scan")]
+	public AirMarshalSettingsScan? Scan { get; set; }
 }

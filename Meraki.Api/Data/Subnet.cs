@@ -26,4 +26,33 @@ public class Subnet
 	[ApiAccess(ApiAccess.ReadUpdate)]
 	[DataMember(Name = "nat")]
 	public SubnetNat? Nat { get; set; }
+
+	/// <summary>
+	/// The name of the subnet. Undocumented property, observed in responses only.
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "name")]
+	public string? Name { get; set; }
+
+	/// <summary>
+	/// The type of the subnet. Observed values are 'vlan', 'route' and 'anyconnectVpn'.
+	/// Undocumented property, observed in responses only.
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "type")]
+	public string? Type { get; set; }
+
+	/// <summary>
+	/// The VRF of the subnet. Undocumented property, observed in responses only, and only as null.
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "vrf")]
+	public SubnetVrf? Vrf { get; set; }
+
+	/// <summary>
+	/// The addresses of the subnet. Undocumented property, observed in responses only.
+	/// </summary>
+	[ApiAccess(ApiAccess.Read)]
+	[DataMember(Name = "addresses")]
+	public List<SubnetAddress>? Addresses { get; set; }
 }
