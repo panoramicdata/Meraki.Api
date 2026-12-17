@@ -47,7 +47,7 @@ public class TrafficShapingVpnExclusionsTests
 			Source = new TrafficShapingVpnExclusionsCustomSource { VlanId = "920", Port = "any" }
 		};
 
-		var json = JsonConvert.SerializeObject(custom);
+		var json = JsonConvert.SerializeObject(custom, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
 
 		_ = json.Should().Contain("\"source\":{\"vlanId\":\"920\",\"port\":\"any\"}");
 	}

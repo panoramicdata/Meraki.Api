@@ -28,9 +28,9 @@ public class TrafficShapingVpnExclusionsMajorApplication
 	public TrafficShapingVpnExclusionsCustomProtocol? Protocol { get; set; }
 
 	/// <summary>
-	/// Source address for the VPN exclusion rule
+	/// Source for the VPN exclusion rule; same shape as a custom rule's source. In the beta Meraki OpenAPI spec only.
 	/// </summary>
 	[ApiAccess(ApiAccess.ReadWrite)]
 	[DataMember(Name = "source")]
-	public string? Source { get; set; }
+	public TrafficShapingVpnExclusionsCustomSource? Source { get; set; }
 }
